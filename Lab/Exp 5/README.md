@@ -77,7 +77,6 @@ The `greet(name)` function accepts a name and returns a greeting using a templat
 
 This script is run independently with Node.js and prints each before/after value in the terminal.
 
-![Experiment 5 Task 2: string, array, and object method output](sceernshot/exp05-task2-methods.png)
 
 ## 6. Task 3: Browser page and developer console
 
@@ -87,7 +86,7 @@ The screenshot shows the page in a browser alongside the developer console. The 
 
 The screenshot also shows a browser request for `/favicon.ico` returning 404. This is unrelated to the JavaScript examples; no favicon is defined in the experiment.
 
-![Experiment 5 Task 3: browser page and JavaScript console output](sceernshot/exp05-task3-browser.png)
+
 
 ## 7. Task 4: In-memory library program
 
@@ -101,7 +100,7 @@ The screenshot also shows a browser request for `/favicon.ico` returning 404. Th
 
 The library exists only in memory while the script runs. It is not connected to a database or saved to a file. The search is a case-sensitive exact string comparison.
 
-![Experiment 5 PBL: in-memory book library and title search output](sceernshot/exp05-pbl-library.png)
+
 
 ## 8. Concepts used
 

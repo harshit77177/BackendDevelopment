@@ -18,3 +18,28 @@ A simple browser-based Notes Manager built with HTML, CSS, and JavaScript.
 ## How to Run
 
 Open `index.html` in any modern web browser.
+
+## Implementation Snippet
+
+The application reads the saved note collection from browser storage and writes it back after an add, edit, delete, or status update. This code is taken from `index.html`.
+
+```js
+const STORAGE_KEY = 'assignment1NotesManager';
+
+function getNotes() {
+  const json = localStorage.getItem(STORAGE_KEY);
+  if (!json) return [];
+  return JSON.parse(json);
+}
+
+function saveNotes(notes) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+}
+```
+
+## Key Learning Points
+
+- `localStorage` keeps data after the browser tab is closed.
+- `JSON.stringify()` converts the note array into text for storage.
+- `JSON.parse()` restores the stored text to a usable JavaScript array.
+- Rendering the list again after each change keeps the interface and data synchronized.

@@ -29,3 +29,13 @@ docker run -it --rm \
 ### Step 2: Verify Two-Way Live Synchronization
 1. Edit `test.txt` on your host machine.
 2. In the container terminal, run `cat /app/test.txt` and observe the update immediately without rebuilding the image.
+
+## Source and Expected Output
+
+Source file: `Theory/docker-bind/test.txt`
+
+When the container runs, `cat /app/test.txt` prints the same content as the host file. Editing the host file and running the command again shows the updated content without a new Docker image build.
+
+## Learning Outcome
+
+This practical distinguishes a bind mount from an image copy and shows why bind mounts are useful while developing or sharing configuration files.

@@ -69,3 +69,29 @@ This script demonstrates combining both concepts to create a fully functional se
 - `session-example.js` - Code demonstrating `express-session`.
 - `cookie-example.js` - Code demonstrating `cookie-parser`.
 - `todo-app.js` - Lab Exercise: To-Do List Manager.
+
+## Code Reference
+
+The session example stores request-specific state on the server and increases it on later visits.
+
+```javascript
+app.get('/', (req, res) => {
+  if (req.session.views) {
+    req.session.views++;
+    res.send(`Welcome back! You visited ${req.session.views} times.`);
+  } else {
+    req.session.views = 1;
+    res.send('Welcome to the session demo. Refresh to count visits.');
+  }
+});
+```
+
+Source file: `Lab/experiment 12-B/session-example.js`
+
+## Expected Output
+
+The session example increases a view counter while the session exists. The cookie example stores a username in the browser and reads it on a later route. The To-Do application keeps its task state through the supplied session and cookie flow.
+
+## Learning Outcome
+
+The exercise explains why HTTP is stateless and how server-side sessions and client-side cookies provide controlled persistence across requests.

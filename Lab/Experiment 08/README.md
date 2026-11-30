@@ -43,3 +43,30 @@ Experiment 08/
    - **DOM Manipulation:** Element selection, style modification, dynamic creation & traversal.
    - **Event Handling:** Event listeners, bubbling, capturing, and delegation.
    - **Interactive To-Do List App:** Complete practical application integrating ES6, DOM, and event handling.
+
+## 4. DOM Event Example
+
+The practical application listens for a user action and updates the page through JavaScript instead of a browser reload.
+
+```javascript
+list.addEventListener("click", (event) => {
+  const li = event.target.closest("li");
+  if (!li) return;
+  const id = Number(li.dataset.id);
+
+  if (event.target.classList.contains("delete-btn")) {
+    tasks = tasks.filter(t => t.id !== id);
+    renderTasks();
+  }
+});
+```
+
+Source file: `Lab/Experiment 08/Part_D_Practical_Exercise_ToDo_App/app.js`
+
+## 5. Expected Output
+
+The dashboard links open separate DOM, event-handling, and task-list examples. Users can trigger events, observe DOM changes, and add or remove tasks in the practical exercise.
+
+## 6. Learning Outcome
+
+The experiment demonstrates element selection, node creation, styling, propagation, event delegation, and client-side state rendering.

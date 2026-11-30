@@ -54,3 +54,23 @@ py -m pip install fastapi uvicorn jinja2
 py main.py
 ```
 Open `http://127.0.0.1:8000/`
+
+## SSR Code Reference
+
+The Express application renders an EJS view by passing data to the template instead of serving only a fixed HTML file.
+
+```javascript
+app.get('/students', (req, res) => {
+  res.render('students', { students });
+});
+```
+
+Source file: `Theory/Lecture 8/Part-B-Node-Express-EJS/app.js`
+
+## Expected Output
+
+The Express server renders the EJS pages on port 3000, while the FastAPI server renders the Jinja2 page on port 8000. Both examples load their templates on the server and send completed HTML to the browser.
+
+## Learning Outcome
+
+The lecture compares server-side template rendering in Express/EJS and FastAPI/Jinja2, along with static CSS delivery.

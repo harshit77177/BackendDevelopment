@@ -43,3 +43,29 @@ Experiment 11/
 1. Open this directory in VS Code.
 2. Launch `index.html` via **Live Server**.
 3. Use the search bar, department filter, and data source toggle buttons to explore live AJAX requests.
+
+## 5. Implementation Snippet
+
+The portal recalculates the visible rows whenever the search field or selected course changes.
+
+```javascript
+const filtered = allStudents.filter(s => {
+  const matchesQuery = s.name.toLowerCase().includes(query) ||
+    String(s.id).includes(query) || s.email.toLowerCase().includes(query);
+  const matchesCourse = course === "ALL" || s.course === course;
+  return matchesQuery && matchesCourse;
+});
+
+renderTable(filtered);
+updateStats(filtered);
+```
+
+Source file: `Lab/Experiment 11/app.js`
+
+## 6. Expected Output
+
+The portal displays student records and dashboard metrics. Typing in the search field or selecting a course immediately updates the visible list and statistics. Switching the data source loads the equivalent JSON or XML records asynchronously.
+
+## 7. Learning Outcome
+
+The work combines Fetch API requests, client-side filtering, tab navigation, DOM rendering, and computed dashboard values in one responsive interface.

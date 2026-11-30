@@ -53,3 +53,24 @@ node 10_enhanced_object_literals.js
 
 ### Via Browser
 Open `index.html` in any browser or with Live Server to run and inspect demonstrations interactively.
+
+## 4. Code Reference
+
+The module task exports reusable functions and imports them into the browser demonstration.
+
+```javascript
+export const add = (first, second) => first + second;
+
+import { add } from './math.js';
+console.log(add(4, 6));
+```
+
+Source files: `Lab/Experiment 07/08_modules/math.js` and `Lab/Experiment 07/08_modules/main.js`
+
+## 5. Expected Output
+
+Each Node.js script prints its ES6 demonstration in the VS Code terminal. Opening `index.html` displays interactive examples, while the module page runs the import/export example in the browser.
+
+## 6. Learning Outcome
+
+The exercise applies modern declarations, arrow functions, template literals, destructuring, spread/rest syntax, classes, modules, and asynchronous JavaScript.

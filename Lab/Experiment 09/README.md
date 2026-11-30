@@ -36,3 +36,25 @@ Run via a local HTTP web server (e.g., Live Server in VS Code):
 3. Click **Fetch XML Students** to retrieve XML and parse nodes via `DOMParser`.
 4. Click **Fetch HTML Notice** to demonstrate asynchronous partial HTML page updates.
 5. Inspect the Network tab in DevTools (**F12**) to observe HTTP status codes, response headers, and payloads.
+
+## 4. Implementation Snippet
+
+`app.js` uses `fetch()` and then sends the parsed JSON data to the rendering function.
+
+```javascript
+const response = await fetch("students.json");
+if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+
+const data = await response.json();
+displayStudents(data.students, "JSON");
+```
+
+Source file: `Lab/Experiment 09/app.js`
+
+## 5. Expected Output
+
+The browser shows a student table after a JSON or XML request is completed. Selecting the HTML option replaces the table area with the fetched notice fragment. The status message identifies whether JSON, XML, or HTML was loaded.
+
+## 6. Learning Outcome
+
+This experiment demonstrates asynchronous browser requests, response validation, JSON parsing, XML parsing with `DOMParser`, and dynamic DOM updates without reloading the page.

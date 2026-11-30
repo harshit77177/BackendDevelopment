@@ -20,3 +20,27 @@ npm install
 node app.js
 ```
 Open `http://localhost:3000/` in your browser.
+
+## 4. Route Example
+
+The Express application defines simple response routes before rendering EJS views. This is taken from `app.js`.
+
+```javascript
+app.get('/json', (req, res) => {
+  res.json({
+    message: 'This is JSON response',
+    status: 'success',
+    data: { name: 'Student', course: 'Backend Development' }
+  });
+});
+```
+
+Source file: `Lab/experiment 12 - A/app.js`
+
+## 5. Expected Output
+
+The running server responds on port 3000. Opening `/`, `/text`, `/html`, or `/json` shows the corresponding response, while EJS routes such as `/home` and `/users` render dynamic pages.
+
+## 6. Learning Outcome
+
+This exercise shows how Express maps routes to handlers, accepts request data, returns JSON or HTML, and renders server-side EJS templates.

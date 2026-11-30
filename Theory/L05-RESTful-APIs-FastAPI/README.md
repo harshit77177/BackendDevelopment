@@ -74,3 +74,32 @@ Use `http://127.0.0.1:5001/docs`. It provides all five CRUD operations and suppo
 - `Query` defines the optional filter query parameter.
 - `HTTPException` returns a clean `404` response when a resource is missing.
 - `response_model` documents and validates outgoing data.
+
+## Implementation Snippet
+
+FastAPI uses a Pydantic model to validate incoming JSON before an endpoint processes it.
+
+```python
+class StudentCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+    branch: str = Field(min_length=1, max_length=50)
+
+@app.post('/students', response_model=Student,
+          status_code=status.HTTP_201_CREATED)
+def create_student(student: StudentCreate) -> Student:
+    global next_id
+    new_student = Student(id=next_id, **student.model_dump())
+    students.append(new_student)
+    next_id += 1
+    return new_student
+```
+
+Source file: `Theory/L05-RESTful-APIs-FastAPI/main.py`
+
+## Expected Output
+
+Running the application opens interactive Swagger documentation at `/docs`. The listed endpoints return JSON, and FastAPI displays validation errors automatically if required request fields are missing.
+
+## Learning Outcome
+
+This lecture connects REST conventions with FastAPI routing, Pydantic validation, query parameters, response models, and automatic API documentation.

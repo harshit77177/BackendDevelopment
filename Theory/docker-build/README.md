@@ -38,3 +38,23 @@ docker compose down
 ```
 
 Open `http://localhost:8080` in your web browser.
+
+## Dockerfile Reference
+
+The Dockerfile starts from a lightweight web-server image and copies the project page into Nginx's public directory.
+
+```dockerfile
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+```
+
+Source file: `Theory/docker-build/Dockerfile`
+
+## Expected Output
+
+Docker builds the custom Nginx image and exposes the static page at `http://localhost:8080`. Docker Compose starts the same service from `compose.yaml`.
+
+## Learning Outcome
+
+The task covers image layers, Dockerfile instructions, port mapping, and running a reproducible service with Docker Compose.

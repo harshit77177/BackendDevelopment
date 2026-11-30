@@ -1,19 +1,18 @@
 # Experiment 5: JavaScript Fundamentals and Methods
 
-**Course:** Backend Development
+**Course:** Backend Development  
+**Student:** Harshit Singh  
+**SAP ID:** 590015972  
+**Experiment:** JavaScript arrays, objects, functions, methods, and a small library program  
 
-**Student:** Harshit Singh
-
-**Sap id:** 590015972
-
-**Experiment:** JavaScript arrays, objects, functions, methods, and a small library program
+---
 
 ## 1. Aim
-
 To practice JavaScript fundamentals by creating and updating arrays and objects, defining and calling a function, applying common string/array/object operations, and writing a small in-memory library program that can add and find books.
 
-## 2. Learning objectives
+---
 
+## 2. Learning Objectives
 - Declare values with `const` and `let`.
 - Create arrays and objects and read their values.
 - Use `push()` to append an array item.
@@ -24,98 +23,117 @@ To practice JavaScript fundamentals by creating and updating arrays and objects,
 - Store structured records in an array and search with `find()`.
 - View output in the browser developer console and the Node.js terminal.
 
-## 3. Files and execution
+---
 
-- `index.html` is a small browser page that loads `script.js`.
-- `script.js` demonstrates an array, a student object, and a greeting function. Open `index.html` in a browser and use the developer console (F12) to view its output.
-- `script2.js` demonstrates string, array, and object operations. It is a standalone Node.js script and is not loaded by `index.html`. Run it from this folder with `node script2.js`.
-- `pbl.js` demonstrates an in-memory book library and a title search. It is also standalone; run it with `node pbl.js`.
-- `sceernshot/` contains the screenshots placed in the sections below, each next to the exercise it illustrates.
+## 3. Files and Execution
+- `index.html`: A browser page that loads `script.js`. Open `index.html` in a browser and use the developer console (<kbd>F12</kbd>) to view its output.
+- `script.js`: Demonstrates an array, a student object, and a greeting function.
+- `script2.js`: Demonstrates string, array, and object operations. It is a standalone Node.js script. Run it from this folder with:
+  ```bash
+  node script2.js
+  ```
+- `library.js`: Demonstrates an in-memory book library and a title search. Run it with:
+  ```bash
+  node library.js
+  ```
+- `screenshots/`: Contains the captured screenshots illustrating terminal and browser execution.
 
-## 4. Task 1: Arrays, objects, and functions
+---
 
-The browser page displays the heading **“Exp 5: JavaScript Demo”** and tells the user to open the browser console. It loads `script.js` with a `<script>` element.
+## 4. Task 1: Arrays, Objects, and Functions
+The browser page displays the heading *"Exp 5: JavaScript Demo"* and loads `script.js`.
 
-### Array demonstration
+### Array Demonstration
+The script declares a `fruits` array containing `['Apple', 'Banana', 'Mango']`. It prints the original array, appends `'Orange'` using `fruits.push("Orange")`, and prints the updated array.
 
-The script declares a `fruits` array containing `Apple`, `Banana`, and `Mango`. It prints the original array, appends `Orange` with `fruits.push("Orange")`, and then prints the updated array. This demonstrates array creation, logging, and adding an element to the end of an array.
+### Object Demonstration
+The script creates a `student` object with `name`, `age`, and `course` properties. It prints the complete object and accesses the student's name using dot notation (`student.name`).
 
-### Object demonstration
+### Function Demonstration
+The `greet(name)` function accepts a parameter and returns a greeting using a template literal. The script calls it with `"Student"` and logs the greeting.
 
-The script creates a `student` object with `name`, `age`, and `course` properties. It prints the complete object and accesses the student's name with dot notation (`student.name`).
+![Experiment 5 Task 1: Terminal Output](./screenshots/task1_terminal.jpg)
 
-### Function demonstration
+---
 
-The `greet(name)` function accepts a name and returns a greeting using a template literal. The script calls it with `"Student"` and prints the returned message.
+## 5. Task 2: String, Array, and Object Methods
+`script2.js` groups its demonstrations into three console sections.
 
-
-## 5. Task 2: String, array, and object methods
-
-`script2.js` groups its examples into three console demonstrations.
-
-### String methods
-
+### String Methods
 - The string `"Backend Development"` is printed as the original value.
-- `toUpperCase()` produces `"BACKEND DEVELOPMENT"`.
-- `toLowerCase()` produces `"backend development"`.
-- `split(" ")` separates the string at its space and returns the array `["Backend", "Development"]`.
+- `.toUpperCase()` produces `"BACKEND DEVELOPMENT"`.
+- `.toLowerCase()` produces `"backend development"`.
+- `.split(" ")` separates the string at space and returns `["Backend", "Development"]`.
 
-### Array methods and element access
-
-- The `items` array starts with `"Node"` and `"Express"`.
-- `push("MongoDB")` appends `"MongoDB"`.
-- `items[0]` reads the first item.
+### Array Methods and Element Access
+- The `items` array starts with `["Node", "Express"]`.
+- `items.push("MongoDB")` appends `"MongoDB"`.
+- `items[0]` reads the first item (`"Node"`).
 - Assigning `"Node.js"` to `items[0]` updates the first item.
 
-### Object property operations
-
-- The `user` object starts with `name: "John"` and `role: "Dev"`.
+### Object Property Operations
+- The `user` object starts with `{ name: "John", role: "Dev" }`.
 - Assigning `user.age = 25` adds a new property.
 - `user.name` reads the name property.
-- Assigning `"Senior Dev"` to `user.role` updates the existing role.
+- Assigning `"Senior Dev"` to `user.role` updates the role property.
 
-This script is run independently with Node.js and prints each before/after value in the terminal.
+![Experiment 5 Task 2: String, Array, and Object Methods Output](./screenshots/task2_terminal.jpg)
 
+---
 
-## 6. Task 3: Browser page and developer console
+## 6. Task 3: Browser Page and Developer Console
+`index.html` is a minimal HTML document that links `script.js`. The script's output is logged directly to the browser's developer console (<kbd>F12</kbd>).
 
-`index.html` is a minimal HTML document. It declares the document language, character encoding, page title, a heading, and an instruction to open the browser console. The `<script src="script.js"></script>` element loads the first JavaScript exercise.
+The browser developer console displays the array before and after `push()`, the student object inspection tree, and the formatted greeting message.
 
-The screenshot shows the page in a browser alongside the developer console. The script's messages are logged to the console rather than inserted into the page, so the visible HTML stays simple while the exercise results can be inspected in the browser's developer tools.
+![Experiment 5 Task 3: Browser Console Output](./screenshots/task3_browser_console.jpg)
 
-The screenshot also shows a browser request for `/favicon.ico` returning 404. This is unrelated to the JavaScript examples; no favicon is defined in the experiment.
+---
 
+## 7. Task 4: In-Memory Library Program
+`library.js` demonstrates using an array of structured objects to model an in-memory book catalog:
 
+- `library` is initialized as an array of book objects.
+- `addBook(title, author)` creates a book record and appends it with `.push()`.
+- Sample books added: *"Clean Code"*, *"The Pragmatic Programmer"*, and *"JavaScript: The Good Parts"*.
+- `findBook(title)` searches the collection using `Array.prototype.find()` with an exact string match.
+- The script logs all cataloged records and demonstrates retrieving a specific book by title.
 
-## 7. Task 4: In-memory library program
+```javascript
+const library = [];
 
-`pbl.js` demonstrates using an array of objects to represent a small library:
+function addBook(title, author) {
+  library.push({ title, author });
+}
 
-- `library` starts as an empty array.
-- `addBook(title, author)` creates a book object with `title` and `author` properties and appends it to the array.
-- The program adds three sample books: *Clean Code*, *The Pragmatic Programmer*, and *JavaScript: The Good Parts*.
-- `findBook(title)` searches the library using `Array.prototype.find()` and returns the first book whose title exactly matches the supplied title.
-- The script logs all stored books, then searches for and logs *Clean Code*.
+function findBook(title) {
+  return library.find(book => book.title === title);
+}
 
-The library exists only in memory while the script runs. It is not connected to a database or saved to a file. The search is a case-sensitive exact string comparison.
+addBook("Clean Code", "Robert C. Martin");
+addBook("The Pragmatic Programmer", "Andrew Hunt & David Thomas");
+addBook("JavaScript: The Good Parts", "Douglas Crockford");
 
+console.log("All Books:", library);
+console.log("Search Result:", findBook("Clean Code"));
+```
 
+---
 
-## 8. Concepts used
+## 8. Concepts Used
+- **Variables:** `const` for immutable bindings; `let` where array and object references or loop states modify.
+- **Arrays:** Ordered zero-indexed collections created with literal syntax and manipulated via methods (`push`, `find`).
+- **Objects:** Key-value pairs accessed and modified using dot notation.
+- **Functions:** Reusable blocks accepting parameters and returning values.
+- **Template Literals:** Multi-line string interpolation using backticks (`` `...` ``).
+- **String & Array Built-ins:** `toUpperCase()`, `toLowerCase()`, `split()`, `push()`, `find()`.
 
-- **Variables:** `const` is used for bindings that are not reassigned; `let` is used for the `items` array and `user` object, whose contents are modified.
-- **Arrays:** Ordered collections are created with array literals and accessed by index.
-- **Objects:** Related values are grouped into named properties and accessed with dot notation.
-- **Functions:** `greet`, `addBook`, and `findBook` package reusable operations.
-- **Template literals:** `greet` interpolates its parameter into a string.
-- **Console output:** `console.log()` displays values for inspection during development.
-- **Built-in methods:** `push()`, `toUpperCase()`, `toLowerCase()`, `split()`, and `find()` perform common operations on strings and arrays.
-- **Mutation:** The examples append to arrays and add or update object properties.
+---
 
-## 9. Expected outcome
+## 9. Expected Outcome
+The browser console displays the fruit array before and after `Orange` is appended, the student object properties, and the greeting output. Running `script2.js` in Node.js logs string case conversions, split arrays, and mutated object states. Running `library.js` outputs the structured book array and retrieved book query.
 
-The browser console displays the fruit array before and after `Orange` is added, the student object and its name, and the greeting returned by `greet()`. Running `script2.js` prints the transformed string, split words, and updated array/object values. Running `pbl.js` prints the three book records and the matching *Clean Code* record.
+---
 
 ## 10. Conclusion
-
-Experiment 5 introduces core JavaScript data structures and operations through short, observable examples. It demonstrates creating and changing arrays and objects, defining a reusable function, applying built-in methods, inspecting results in browser and Node.js consoles, and searching an array of structured book records. The library example is intentionally in-memory and provides a foundation for later work with persistent storage and more complete application behavior.
+Experiment 5 introduces core JavaScript data structures and built-in manipulation methods. It demonstrates array mutability, object manipulation, functional encapsulation, and in-memory searching with `Array.prototype.find()`. These fundamental concepts serve as the direct foundation for developing asynchronous backend controllers and handling data models in Node.js and Express.

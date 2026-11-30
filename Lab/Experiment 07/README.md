@@ -65,9 +65,8 @@ The `textContent` property is used to replace the existing text of an HTML eleme
 
 The `styleBtn` button changes the appearance of the container using:
 
-```js
-container.classList.toggle("highlight");
-```
+<img width="1152" height="441" alt="image" src="https://github.com/user-attachments/assets/760c7a8a-f093-4399-9c18-a7baa60996ea" />
+
 
 The `classList.toggle()` method adds the `highlight` class when it is not present and removes it when it is already active. Therefore, clicking the button repeatedly switches the container between the normal gray background and the yellow highlighted background.
 

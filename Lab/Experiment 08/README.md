@@ -1,16 +1,8 @@
 # Experiment 08: Programs to Demonstrate DOM and Event Handling
 
-**Course:** Backend Development  
-**Author:** Harshit Singh  
-**SAP ID:** 590015972  
-
----
-
 ## 1. Objective
 To learn and demonstrate **DOM (Document Object Model) manipulation** and **event handling**, and build an interactive practical web application.
-
 ---
-
 ## 2. Directory Structure
 
 ```
@@ -195,4 +187,4 @@ Experiment08 demonstrates how HTML, CSS, and JavaScript can be combined to creat
 
 ---
 
-#
+

@@ -116,7 +116,8 @@ The library exists only in memory while the script runs. It is not connected to 
 
 ## 9. Expected outcome
 
-![Experiment 5 PBL: In-memory library and search output](./sceernshot/pbl.png)
+<img width="902" height="653" alt="image" src="https://github.com/user-attachments/assets/383642a8-761a-49fd-8c28-fd7cfc02c628" />
+
 
 The browser console displays the fruit array before and after `Orange` is added, the student object and its name, and the greeting returned by `greet()`. Running `script2.js` prints the transformed string, split words, and updated array/object values. Running `pbl.js` prints the three book records and the matching *Clean Code* record.
 

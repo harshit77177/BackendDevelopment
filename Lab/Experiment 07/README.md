@@ -1,76 +1,114 @@
-# Experiment 07: Programs to Familiarise ES6 Concepts
+# Experiment 07: DOM Manipulation
 
-**Course:** Backend Development  
-**Author:** Harshit Singh  
-**SAP ID:** 590015972  
+## 1. Aim
 
----
+To understand and use JavaScript DOM operations for selecting HTML elements and handling button clicks to modify text, change styles, add new elements, and remove existing elements from a webpage.
 
-## 1. Objective
-To understand and apply **ES6 (ECMAScript 2015)** features in modern JavaScript development.
+## 2. Learning objectives
 
----
+- Understand how an HTML page is represented using the DOM tree.
+- Select HTML elements using `document.getElementById()`.
+- Handle button clicks using `addEventListener()`.
+- Modify element text using `textContent`.
+- Add or remove CSS classes using `classList`.
+- Create new HTML elements using `document.createElement()`.
+- Insert new elements using `appendChild()`.
+- Identify and safely remove the last element from a container.
 
-## 2. Directory Structure
+## 3. Project files and technologies
 
+- `index.html` contains the webpage structure, CSS styles, initial elements, and four buttons.
+- `script.js` contains the JavaScript code used for DOM manipulation and event handling.
+- `sceernshots/` stores screenshots of different DOM operations.
+- **HTML5** is used to define the structure and content of the webpage.
+- **CSS** is used to design the page and define the highlighted state.
+- **JavaScript** is used to interact with and modify DOM elements.
+
+The experiment can be executed by opening `index.html` directly in a web browser. The JavaScript file is connected using `<script src="./script.js"></script>`, so no backend server or additional package installation is needed.
+
+## 4. Initial page and DOM structure
+
+The webpage uses the HTML5 document structure with English as the document language. It also includes UTF-8 character encoding and a viewport meta tag for proper display. The browser tab title is **“Experiment 07 - DOM Manipulation.”**
+
+The body contains:
+
+- An `<h1>` element with `id="heading"` and the initial text **“DOM Manipulation.”**
+- A paragraph with `id="message"` containing the starting message.
+- A `<div>` with `id="container"` and `class="box"`.
+- Two paragraphs inside the container named **“First item”** and **“Second item.”**
+- Four buttons with IDs `changeBtn`, `styleBtn`, `addBtn`, and `removeBtn`.
+- A script tag that connects the webpage with `script.js`.
+
+The IDs allow JavaScript to easily identify specific elements. The `box` class defines the default appearance of the container, while the `item` class is applied to the paragraph items.
+
+## 5. CSS and page presentation
+
+The CSS is written inside the `<style>` section of the HTML document:
+
+- The `body` uses Arial with sans-serif as a fallback font, a maximum width of 600 pixels, vertical margins of 40 pixels, and 20 pixels of padding.
+- `.box` gives the container a light-gray background, padding, and spacing.
+- `.highlight` changes the background of the container to yellow.
+- `button` styling provides padding, spacing, and a pointer cursor.
+
+Instead of changing the background color directly through JavaScript, the program toggles the `highlight` CSS class. This keeps the styling responsibility in CSS while JavaScript controls when the style is applied.
+
+## 6. Button 1: Change Text
+
+When the user clicks `changeBtn`, JavaScript changes the content of two existing elements:
+
+- `heading.textContent` changes to **“DOM Manipulation Successful!”**
+- `message.textContent` changes to **“The paragraph text has been changed using JavaScript.”**
+
+The `textContent` property is used to replace the existing text of an HTML element. The assigned value is treated as normal text and is not interpreted as HTML code.
+
+## 7. Button 2: Change Style
+
+The `styleBtn` button changes the appearance of the container using:
+
+```js
+container.classList.toggle("highlight");
 ```
-Experiment 07/
-├── 01_let_const.js                  # Block-scoped variables vs function-scoped var
-├── 02_arrow_functions.js            # Arrow syntax & lexical this
-├── 03_template_literals.js          # String interpolation & multiline strings
-├── 04_destructuring.js              # Array and object destructuring
-├── 05_spread_rest.js                # Spread operator (...) & Rest parameters
-├── 06_default_parameters.js         # Default parameter values
-├── 07_classes.js                    # ES6 Classes, constructor & inheritance
-├── 08_modules/                      # ES Modules (import / export)
-│   ├── math.js                      # Named exports
-│   ├── main.js                      # Import demo
-│   ├── package.json                 # "type": "module" configuration
-│   └── index.html                   # Browser module demo
-├── 09_promises_async_await.js       # Asynchronous JavaScript with Promises & Async/Await
-├── 10_enhanced_object_literals.js   # Shorthand properties and methods
-└── index.html                       # Interactive browser runner for all ES6 concepts
-```
 
----
+The `classList.toggle()` method adds the `highlight` class when it is not present and removes it when it is already active. Therefore, clicking the button repeatedly switches the container between the normal gray background and the yellow highlighted background.
 
-## 3. How to Run
+## 8. Button 3: Add Element
 
-### Via Node.js Terminal
-Run each script directly using `node`:
-```bash
-node 01_let_const.js
-node 02_arrow_functions.js
-node 03_template_literals.js
-node 04_destructuring.js
-node 05_spread_rest.js
-node 06_default_parameters.js
-node 07_classes.js
-node 08_modules/main.js
-node 09_promises_async_await.js
-node 10_enhanced_object_literals.js
-```
+When `addBtn` is clicked, the program performs the following operations:
 
-### Via Browser
-Open `index.html` in any browser or with Live Server to run and inspect demonstrations interactively.
+1. A new paragraph is created using `document.createElement("p")`.
+2. Its text is set to **“New item added using the DOM!”** with `textContent`.
+3. The `item` class is assigned using `classList.add("item")`.
+4. The new paragraph is inserted into the container using `container.appendChild(newItem)`.
 
-## 4. Code Reference
+Every click creates a new paragraph and places it at the end of the container. This demonstrates how JavaScript can dynamically create and insert DOM elements after the webpage has loaded.
 
-The module task exports reusable functions and imports them into the browser demonstration.
+## 9. Button 4: Remove Element
 
-```javascript
-export const add = (first, second) => first + second;
+When `removeBtn` is clicked, JavaScript uses `container.lastElementChild` to find the last element inside the container.
 
-import { add } from './math.js';
-console.log(add(4, 6));
-```
+If an element exists, the `.remove()` method deletes it from the page. This may remove an original item or an item created using the Add Element button.
 
-Source files: `Lab/Experiment 07/08_modules/math.js` and `Lab/Experiment 07/08_modules/main.js`
+The `if (lastItem)` condition ensures that the program does not produce an error when the container has no elements left. Each click removes one element until the container becomes empty.
 
-## 5. Expected Output
+## 10. DOM APIs and concepts used
 
-Each Node.js script prints its ES6 demonstration in the VS Code terminal. Opening `index.html` displays interactive examples, while the module page runs the import/export example in the browser.
+- **`document.getElementById(id)`** selects an HTML element using its ID.
+- **`addEventListener("click", handler)`** executes a function when a button is clicked.
+- **`textContent`** is used to read or modify the text of an element.
+- **`classList.toggle(name)`** adds or removes a CSS class depending on its current state.
+- **`classList.add(name)`** adds a CSS class to an element.
+- **`document.createElement(tagName)`** creates a new HTML element.
+- **`appendChild(node)`** inserts a new child element at the end of a parent.
+- **`lastElementChild`** returns the final child element of a container.
+- **`Element.remove()`** deletes an element from the webpage.
+- **Arrow functions** are used to write simple callback functions for button click events.
 
-## 6. Learning Outcome
+## 11. Expected result
 
-The exercise applies modern declarations, arrow functions, template literals, destructuring, spread/rest syntax, classes, modules, and asynchronous JavaScript.
+After opening the webpage, the original heading, paragraph, gray container with two items, and four control buttons are displayed.
+
+The **Change Text** button modifies the heading and paragraph text. The **Change Style** button switches the container between gray and yellow. The **Add Element** button creates and adds a new paragraph, while the **Remove Element** button deletes the last available paragraph from the container.
+
+## 12. Conclusion
+
+Experiment 07 shows how JavaScript can use the DOM to dynamically interact with an HTML webpage. The experiment demonstrates changing text, switching CSS classes, creating new elements, adding them to the page, and safely removing existing elements. It also shows how HTML, CSS, and JavaScript work together to manage webpage structure, appearance, and user interaction.

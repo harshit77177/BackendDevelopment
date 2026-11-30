@@ -1,19 +1,18 @@
-# Lab Evaluation 01: Eisenhower Todo Web Application
+# Lab Evaluation 01: Eisenhower Matrix To-Do List
 
-**Course:** Backend Development Laboratory (CSFS3008P)  
-**Author:** Harshit Singh  
-**SAP ID:** 590015972  
+Course: Backend Development Laboratory (CSFS3008P)<br>
+Author: Harshit Singh<br>
+SAP ID: 590015972
 
----
+## Overview
 
-## 1. Overview
-A full-stack, server-side rendered Task Management Web Application built with **Node.js**, **Express.js**, **EJS templates**, and **PostgreSQL**.
+This is a full-stack, server-rendered task-management application built with Node.js, Express.js, EJS templates, and PostgreSQL. Instead of behaving as a basic task list, it applies the Eisenhower Matrix: every task is placed according to its urgency and importance.
 
-The application organizes tasks into the 4 quadrants of the **Eisenhower Matrix** based on **Urgency** and **Importance**.
+## Purpose
 
----
+The project helps a user decide whether a task should be completed immediately, planned for later, delegated, or removed. It demonstrates CRUD routes, server-side rendering, PostgreSQL queries, validation, searching, and filtering in one application.
 
-## 🚀 Features
+## Features
 
 - **Eisenhower 4-Quadrant Grid View**:
   - **Q1: Do First** (*Urgent & Important*): Immediate, high-priority actions.
@@ -25,7 +24,7 @@ The application organizes tasks into the 4 quadrants of the **Eisenhower Matrix*
   - Form validation ensuring task titles cannot be empty.
   - Delete tasks with immediate database removal.
   - Edit existing tasks (*Bonus Feature*).
-- **Bonus & Enhancement Features**:
+- **Additional Features**:
   - **Category Filtering**: Filter tasks by tag/category (Work, Study, Personal, etc.).
   - **Keyword Search**: Instant search across titles and descriptions.
   - **Live Quadrant Indicator**: Dynamic feedback showing target quadrant as checkboxes are toggled.
@@ -34,7 +33,7 @@ The application organizes tasks into the 4 quadrants of the **Eisenhower Matrix*
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 | Layer | Technology |
 | :--- | :--- |
@@ -46,7 +45,7 @@ The application organizes tasks into the 4 quadrants of the **Eisenhower Matrix*
 
 ---
 
-## ⚙️ Prerequisites & Database Setup
+## Prerequisites and Database Setup
 
 1. Ensure **Node.js** (v18 or newer) is installed.
 2. Ensure **PostgreSQL** is running on your machine (default port `5432`).
@@ -71,7 +70,7 @@ CREATE TABLE IF NOT EXISTS tasks (
 
 ---
 
-## 📦 Installation & Execution Instructions
+## Installation and Execution
 
 ### 1. Install Dependencies
 ```bash
@@ -107,7 +106,7 @@ http://localhost:3000
 
 ---
 
-## 🛣️ Application Routes
+## Application Routes
 
 | HTTP Method | Route | Description |
 | :--- | :--- | :--- |
@@ -118,9 +117,40 @@ http://localhost:3000
 | `POST` | `/tasks/:id/edit` | Update task in PostgreSQL *(Bonus)* |
 | `POST` | `/tasks/:id/delete` | Delete task by ID from PostgreSQL |
 
----
+## Matrix Classification Logic
 
-## 📁 Project Structure
+The following code is used by the `GET /` and `GET /tasks` route in `server.js`. It reads the task rows returned by PostgreSQL and creates the four lists sent to the EJS template.
+
+```js
+const matrix = {
+  q1_do: allTasks.filter(t => t.is_urgent && t.is_important),
+  q2_schedule: allTasks.filter(t => !t.is_urgent && t.is_important),
+  q3_delegate: allTasks.filter(t => t.is_urgent && !t.is_important),
+  q4_eliminate: allTasks.filter(t => !t.is_urgent && !t.is_important),
+};
+```
+
+For example, a task marked urgent and important appears in Q1, while a task with neither flag appears in Q4. This keeps the classification on the server and lets the view render a clear four-quadrant board.
+
+## Task Creation Logic
+
+The create route verifies that a title is present and inserts the task using parameterized SQL values. Parameterized queries keep form data separate from the SQL statement.
+
+```js
+if (!title || !title.trim()) {
+  return res.status(400).render('new', {
+    error: 'Task title is required and cannot be empty.',
+    formData: req.body,
+  });
+}
+
+await db.query(insertQuery, [
+  title.trim(), description ? description.trim() : '',
+  isUrgentBool, isImportantBool, dueDateVal, categoryVal,
+]);
+```
+
+## Project Structure
 
 ```
 ├── .env                  # Environment configuration

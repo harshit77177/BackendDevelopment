@@ -20,10 +20,14 @@
     const report = document.getElementById('report');
     document.getElementById('path').textContent = file || 'No report selected';
     const escape = value => value.replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+    const linkHref = href => {
+      if (/^(https?:|mailto:|#)/i.test(href)) return href;
+      return new URL(href, new URL(file, location.href)).href;
+    };
     const inline = value => escape(value)
       .replace(/`([^`]+)`/g, '<code>$1</code>')
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-      .replace(/\[([^\]]+)\]\(([^\s)]+)\)/g, '<a href="$2">$1</a>');
+      .replace(/\[([^\]]+)\]\(([^\s)]+)\)/g, (_, label, href) => `<a href="${linkHref(href)}">${label}</a>`);
     function render(markdown) {
       const lines = markdown.replace(/\r/g, '').split('\n'); let output = ''; let i = 0;
       while (i < lines.length) {

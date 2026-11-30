@@ -35,6 +35,12 @@
         const line = lines[i];
         if (/^```/.test(line)) { const language = line.slice(3).trim() || 'text'; let code = []; i++; while (i < lines.length && !/^```/.test(lines[i])) code.push(lines[i++]); output += `<div class="codebox"><div class="codebar"><span>VS Code snippet</span><span>${escape(language)}</span></div><pre><code class="language-${escape(language)}">${escape(code.join('\n'))}</code></pre></div>`; i++; continue; }
         if (!line.trim()) { i++; continue; }
+        const image = line.match(/^<img\s+[^>]*src=["']([^"']+)["'][^>]*>\s*$/i);
+        if (image && /^https:\/\/github\.com\/user-attachments\/assets\//i.test(image[1])) {
+          const alt = (line.match(/alt=["']([^"']*)["']/i) || [, 'Report screenshot'])[1];
+          output += `<img class="report-image" src="${escape(image[1])}" alt="${escape(alt)}">`;
+          i++; continue;
+        }
         const heading = line.match(/^(#{1,3})\s+(.+)$/); if (heading) { const level = heading[1].length; output += `<h${level}>${inline(heading[2])}</h${level}>`; i++; continue; }
         if (/^---+$/.test(line.trim())) { output += '<hr>'; i++; continue; }
         if (/^\|/.test(line) && i + 1 < lines.length && /^\|?\s*:?-+/.test(lines[i + 1])) { const cells = row => row.trim().replace(/^\||\|$/g, '').split('|').map(cell => `<td>${inline(cell.trim())}</td>`).join(''); output += `<table><thead><tr>${cells(line).replaceAll('<td>','<th>').replaceAll('</td>','</th>')}</tr></thead><tbody>`; i += 2; while (i < lines.length && /^\|/.test(lines[i])) output += `<tr>${cells(lines[i++])}</tr>`; output += '</tbody></table>'; continue; }

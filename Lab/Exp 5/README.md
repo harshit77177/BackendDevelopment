@@ -48,6 +48,7 @@ The script creates a `student` object with `name`, `age`, and `course` propertie
 
 The `greet(name)` function accepts a name and returns a greeting using a template literal. The script calls it with `"Student"` and prints the returned message.
 
+![Experiment 5 Task 1: Arrays, Objects, and Functions](./sceernshot/task1.jpg)
 
 ## 5. Task 2: String, array, and object methods
 
@@ -76,6 +77,7 @@ The `greet(name)` function accepts a name and returns a greeting using a templat
 
 This script is run independently with Node.js and prints each before/after value in the terminal.
 
+![Experiment 5 Task 2: String, Array, and Object Methods](./sceernshot/task2.jpg)
 
 ## 6. Task 3: Browser page and developer console
 
@@ -85,7 +87,7 @@ The screenshot shows the page in a browser alongside the developer console. The 
 
 The screenshot also shows a browser request for `/favicon.ico` returning 404. This is unrelated to the JavaScript examples; no favicon is defined in the experiment.
 
-
+![Experiment 5 Task 3: Browser Console Output](./sceernshot/task3.jpg)
 
 ## 7. Task 4: In-memory library program
 

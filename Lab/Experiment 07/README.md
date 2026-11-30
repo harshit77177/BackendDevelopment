@@ -40,6 +40,7 @@ The body contains:
 - A script tag that connects the webpage with `script.js`.
 
 The IDs allow JavaScript to easily identify specific elements. The `box` class defines the default appearance of the container, while the `item` class is applied to the paragraph items.
+
 <img width="1126" height="525" alt="image" src="https://github.com/user-attachments/assets/b4a14f78-b80a-4c36-aaf0-5e80217251ae" />
 
 
@@ -82,6 +83,7 @@ When `addBtn` is clicked, the program performs the following operations:
 4. The new paragraph is inserted into the container using `container.appendChild(newItem)`.
 
 Every click creates a new paragraph and places it at the end of the container. This demonstrates how JavaScript can dynamically create and insert DOM elements after the webpage has loaded.
+
 <img width="1097" height="497" alt="image" src="https://github.com/user-attachments/assets/3b5957af-d78d-444e-b5c6-d4329a1489ef" />
 
 
@@ -92,6 +94,7 @@ When `removeBtn` is clicked, JavaScript uses `container.lastElementChild` to fin
 If an element exists, the `.remove()` method deletes it from the page. This may remove an original item or an item created using the Add Element button.
 
 The `if (lastItem)` condition ensures that the program does not produce an error when the container has no elements left. Each click removes one element until the container becomes empty.
+
 <img width="1100" height="531" alt="image" src="https://github.com/user-attachments/assets/5703b608-4e72-4d5f-a35e-85d9e8278b91" />
 
 

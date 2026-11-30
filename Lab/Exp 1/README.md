@@ -25,5 +25,26 @@ To create a web page using HTML5 elements, forms, tables, multimedia, and semant
 ## Expected Output
 A complete HTML5 web page demonstrating different HTML elements, forms, tables, multimedia, and interactive features.
 
+## HTML Structure Example
+
+The page uses semantic tags so that content is arranged in meaningful regions. The same elements are used in the submitted HTML files.
+
+```html
+<header>
+  <h1>Gaming Arena</h1>
+  <nav><a href="#games">Games</a></nav>
+</header>
+<main>
+  <section id="games"><h2>Featured Games</h2></section>
+</main>
+<footer>HTML5 elements demonstration</footer>
+```
+
+## Important Points
+
+- Semantic tags improve page structure and accessibility.
+- Labels are connected to form controls so the form is easier to use.
+- CSS is kept in the page for this introductory exercise, making it easy to run directly from VS Code in a browser.
+
 ## Learning Outcome
 Understand how to create structured, accessible, and interactive web pages using HTML5.

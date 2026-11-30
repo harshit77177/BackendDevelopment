@@ -48,7 +48,6 @@ The script creates a `student` object with `name`, `age`, and `course` propertie
 
 The `greet(name)` function accepts a name and returns a greeting using a template literal. The script calls it with `"Student"` and prints the returned message.
 
-![Experiment 5 Task 1: array, object, and function output in the terminal](sceernshot/exp05-task1-array-object-function.png)
 
 ## 5. Task 2: String, array, and object methods
 

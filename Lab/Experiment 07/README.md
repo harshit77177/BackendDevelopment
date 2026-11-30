@@ -41,6 +41,7 @@ The body contains:
 
 The IDs allow JavaScript to easily identify specific elements. The `box` class defines the default appearance of the container, while the `item` class is applied to the paragraph items.
 
+
 <img width="1126" height="525" alt="image" src="https://github.com/user-attachments/assets/b4a14f78-b80a-4c36-aaf0-5e80217251ae" />
 
 

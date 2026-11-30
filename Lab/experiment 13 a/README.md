@@ -131,7 +131,7 @@ If an unexpected database error occurs, HTTP status `500` is returned with **“
 
 This implementation only demonstrates basic credential checking. It does not create a session or authentication token to keep the user logged in.
 
-<img width="920" height="703" alt="image" src="https://github.com/user-attachments/assets/50a5c5fc-1b64-4058-8ee4-b6cb71483f34" />
+
 
 
 ## 9. Listing users: GET /users
@@ -154,7 +154,7 @@ If retrieving the user records fails, the server responds with HTTP status `500`
 
 Currently, this route displays all stored users and does not require authentication or use pagination.
 
-<img width="931" height="697" alt="image" src="https://github.com/user-attachments/assets/3f71b194-c964-49fc-a76f-5c108912e23a" />
+
 
 
 ## 10. Route summary

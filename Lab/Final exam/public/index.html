@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo App | Docker End Exam</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #222;
+      margin: 0;
+      padding: 40px 16px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 24px;
+      color: #1e3a5f;
+    }
+    .subtitle {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .btn-add {
+      background: #1769d2;
+      color: #fff;
+    }
+    .btn-add:hover { background: #1254a8; }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+    }
+    li:last-child { border-bottom: none; }
+    .todo-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+    .done {
+      text-decoration: line-through;
+      color: #888;
+    }
+    .actions {
+      display: flex;
+      gap: 6px;
+    }
+    .btn-edit {
+      background: #eef4fc;
+      color: #1769d2;
+    }
+    .btn-del {
+      background: #fdecec;
+      color: #c62828;
+    }
+    .empty {
+      text-align: center;
+      color: #888;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Todo List App</h1>
+    <p class="subtitle">Dockerized Node.js + Express Todo App with Persistent Volume Storage</p>
+
+    <form id="todoForm">
+      <input type="text" id="todoInput" placeholder="Enter a new task..." required>
+      <button type="submit" class="btn-add">Add Task</button>
+    </form>
+
+    <ul id="todoList"></ul>
+  </div>
+
+  <script>
+    const todoForm = document.getElementById('todoForm');
+    const todoInput = document.getElementById('todoInput');
+    const todoList = document.getElementById('todoList');
+
+    async function loadTodos() {
+      const res = await fetch('/api/todos');
+      const todos = await res.json();
+      todoList.innerHTML = '';
+
+      if (todos.length === 0) {
+        todoList.innerHTML = '<li class="empty">No tasks yet. Add one above!</li>';
+        return;
+      }
+
+      todos.forEach((todo) => {
+        const li = document.createElement('li');
+
+        const left = document.createElement('div');
+        left.className = 'todo-left';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = todo.completed;
+        checkbox.addEventListener('change', () => toggleTodo(todo.id, checkbox.checked));
+
+        const span = document.createElement('span');
+        span.textContent = todo.title;
+        if (todo.completed) span.className = 'done';
+
+        left.appendChild(checkbox);
+        left.appendChild(span);
+
+        const actions = document.createElement('div');
+        actions.className = 'actions';
+
+        const editBtn = document.createElement('button');
+        editBtn.textContent = 'Edit';
+        editBtn.className = 'btn-edit';
+        editBtn.addEventListener('click', () => editTodo(todo.id, todo.title));
+
+        const delBtn = document.createElement('button');
+        delBtn.textContent = 'Delete';
+        delBtn.className = 'btn-del';
+        delBtn.addEventListener('click', () => deleteTodo(todo.id));
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        li.appendChild(left);
+        li.appendChild(actions);
+        todoList.appendChild(li);
+      });
+    }
+
+    todoForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = todoInput.value.trim();
+      if (!title) return;
+
+      await fetch('/api/todos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title })
+      });
+
+      todoInput.value = '';
+      loadTodos();
+    });
+
+    async function toggleTodo(id, completed) {
+      await fetch(`/api/todos/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ completed })
+      });
+      loadTodos();
+    }
+
+    async function editTodo(id, currentTitle) {
+      const updated = prompt('Update task title:', currentTitle);
+      if (updated === null || !updated.trim()) return;
+
+      await fetch(`/api/todos/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: updated.trim() })
+      });
+      loadTodos();
+    }
+
+    async function deleteTodo(id) {
+      await fetch(`/api/todos/${id}`, { method: 'DELETE' });
+      loadTodos();
+    }
+
+    loadTodos();
+  </script>
+</body>
+</html>

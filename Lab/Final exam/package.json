@@ -1,0 +1,14 @@
+{
+  "name": "todo-docker-app",
+  "version": "1.0.0",
+  "description": "Containerized Todo Application with persistent JSON storage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Harshit Singh",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

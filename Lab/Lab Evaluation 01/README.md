@@ -77,17 +77,69 @@ CREATE TABLE IF NOT EXISTS tasks (
 npm install
 ```
 
-### 2. Configure Environment Variables
-Create or verify the `.env` file in the root directory:
-```env
-PORT=3000
-PGHOST=127.0.0.1
-PGPORT=5432
-PGUSER=postgres
-PGPASSWORD=postgres
-PGDATABASE=postgres
-```
-*(Adjust `PGUSER`, `PGPASSWORD`, or `PGDATABASE` to match your local PostgreSQL / pgAdmin configuration if different).*
+## 2. MongoDB Database (MongoDB Compass)
+
+The application uses MongoDB to store and manage task records. MongoDB Compass is used to view and verify the stored documents.
+
+### Database Structure
+
+- **Database Name:** `todo_lab`
+- **Collection Name:** `tasks`
+
+### Task Document Structure
+
+| Field | Data Type | Description |
+|---|---|---|
+| `_id` | ObjectId | Unique task identifier |
+| `title` | String | Name of the task |
+| `description` | String | Task details |
+| `isUrgent` | Boolean | Indicates whether the task is urgent |
+| `isImportant` | Boolean | Indicates whether the task is important |
+| `createdAt` | Date | Task creation timestamp |
+
+### Sample MongoDB Documents
+
+**Document 1:**
+
+    {
+      "title": "walking",
+      "description": "at 5 am",
+      "isUrgent": true,
+      "isImportant": true,
+      "createdAt": "2026-09-29T07:16:43.494Z"
+    }
+
+**Document 2:**
+
+    {
+      "title": "sleep",
+      "description": "abc",
+      "isUrgent": true,
+      "isImportant": true,
+      "createdAt": "2026-09-29T08:58:10.577Z"
+    }
+
+### Database Verification
+
+MongoDB Compass confirms that both task documents are successfully stored in the `todo_lab` database under the `tasks` collection.
+
+Both tasks have:
+- `isUrgent: true`
+- `isImportant: true`
+
+Therefore, both tasks are classified under **Q1: DO FIRST** in the Eisenhower Matrix.
+
+### Database Operations
+
+The application supports the following database operations:
+
+- **Create:** Insert new tasks into MongoDB.
+- **Read:** Retrieve saved tasks from the database.
+- **Update:** Modify existing task details.
+- **Delete:** Remove tasks from the database.
+
+<img width="1495" height="541" alt="image" src="https://github.com/user-attachments/assets/c08d22d7-c97e-42f1-b496-a89fa9fb224b" />
+
 
 ### 3. Start the Application
 ```bash

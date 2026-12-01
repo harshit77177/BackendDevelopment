@@ -51,7 +51,11 @@ EXPOSE 80
 
 Source file: `Theory/docker-build/Dockerfile`
 
+<img width="932" height="531" alt="image" src="https://github.com/user-attachments/assets/ea257954-66fc-4a8f-af1f-bd173c8392dc" />
+
 ## Expected Output
+
+<img width="653" height="495" alt="image" src="https://github.com/user-attachments/assets/76b55e7f-573a-4d03-a92b-74ce2828cab0" />
 
 Docker builds the custom Nginx image and exposes the static page at `http://localhost:8080`. Docker Compose starts the same service from `compose.yaml`.
 

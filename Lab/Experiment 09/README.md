@@ -55,6 +55,12 @@ Source file: `Lab/Experiment 09/app.js`
 
 The browser shows a student table after a JSON or XML request is completed. Selecting the HTML option replaces the table area with the fetched notice fragment. The status message identifies whether JSON, XML, or HTML was loaded.
 
+<img width="1768" height="880" alt="image" src="https://github.com/user-attachments/assets/8f6c67fa-a211-435e-a2a4-32944453e51d" />
+
+<img width="1250" height="807" alt="image" src="https://github.com/user-attachments/assets/067fad8f-1635-4ff1-87ed-d6ac3737a9a0" />
+
+<img width="1768" height="810" alt="image" src="https://github.com/user-attachments/assets/573c5b65-50a2-45ea-8de4-9b1db844008b" />
+
 ## 6. Learning Outcome
 
 This experiment demonstrates asynchronous browser requests, response validation, JSON parsing, XML parsing with `DOMParser`, and dynamic DOM updates without reloading the page.

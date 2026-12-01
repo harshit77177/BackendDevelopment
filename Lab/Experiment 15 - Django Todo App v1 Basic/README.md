@@ -76,7 +76,14 @@ py manage.py migrate
 ```bash
 py manage.py runserver
 ```
+<img width="1102" height="336" alt="image" src="https://github.com/user-attachments/assets/5b98f1fd-0484-4fda-9ede-40ddac70b16b" />
 
 ### Step 4: Open in Browser
 Visit `http://127.0.0.1:8000/` to use the To-Do application.
 Visit `http://127.0.0.1:8000/admin/` to access the Django administration dashboard.
+
+<img width="1536" height="625" alt="image" src="https://github.com/user-attachments/assets/9aff66ec-bde6-480a-8583-39b1fe7c73b2" />
+
+<img width="1558" height="546" alt="image" src="https://github.com/user-attachments/assets/8b3419f6-982e-484b-a82b-717e979597d7" />
+
+

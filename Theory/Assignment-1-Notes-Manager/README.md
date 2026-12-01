@@ -36,6 +36,12 @@ function saveNotes(notes) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
 }
 ```
+#Output
+
+<img width="1527" height="933" alt="image" src="https://github.com/user-attachments/assets/1282d314-17ab-41ad-ad65-49b50f20d326" />
+
+<img width="1611" height="870" alt="image" src="https://github.com/user-attachments/assets/1877e87f-28c1-4494-81b4-e2588af11fcf" />
+
 
 ## Key Learning Points
 

@@ -39,6 +39,10 @@ WHERE category = 'laptop'
   AND (attributes ->> 'ram_gb')::int >= 16;
 ```
 
+#Output
+
+<img width="1055" height="507" alt="image" src="https://github.com/user-attachments/assets/456af6dc-ca53-4d42-b02e-a656db154607" />
+
 ## Learning Points
 
 - JSONB provides flexible attributes without changing the table schema for every product category.

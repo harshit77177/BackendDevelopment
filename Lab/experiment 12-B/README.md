@@ -92,6 +92,8 @@ Source file: `Lab/experiment 12-B/session-example.js`
 
 The session example increases a view counter while the session exists. The cookie example stores a username in the browser and reads it on a later route. The To-Do application keeps its task state through the supplied session and cookie flow.
 
+<img width="1027" height="835" alt="image" src="https://github.com/user-attachments/assets/b1aa932b-a10d-4f16-aa19-daa670562ac6" />
+
 ## Learning Outcome
 
 The exercise explains why HTTP is stateless and how server-side sessions and client-side cookies provide controlled persistence across requests.

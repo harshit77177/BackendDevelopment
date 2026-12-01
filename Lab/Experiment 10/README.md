@@ -19,6 +19,8 @@ To familiarize with **jQuery** syntax, selectors, DOM manipulation methods, visu
 - **Content & Structure:** `.text()`, `.html()`, `.append()`, `.empty()`.
 - **Animations / Effects:** `.fadeToggle()`, `.slideToggle()`, `.show()`.
 
+  <img width="1282" height="565" alt="image" src="https://github.com/user-attachments/assets/bf7d957f-8fc5-4c9d-91b3-6a4bfb3e76a2" />
+
 ### Program 2: jQuery AJAX Asynchronous Data Retrieval
 - **Core AJAX:** `$.ajax()` with `method: "GET"`, `dataType: "json"`, `success`, and `error` callbacks.
 - **Shorthand Utility:** `$.getJSON()` with `.done()` and `.fail()` promises.
@@ -44,6 +46,8 @@ Open `index.html` in a web browser using VS Code Live Server.
 - Click Program 1 controls to test dynamic effects and DOM mutation.
 - Click Program 2 buttons to trigger `$.ajax()` and `$.getJSON()` asynchronous data queries.
 
+<img width="876" height="430" alt="image" src="https://github.com/user-attachments/assets/534a2d15-75d2-4d14-9216-134ff2a66273" />
+
 ## 5. jQuery AJAX Snippet
 
 The application uses jQuery's JSON helper to retrieve the student data asynchronously.
@@ -60,9 +64,19 @@ $.getJSON('students.json')
 
 Source file: `Lab/Experiment 10/app.js`
 
+
+
+
 ## 6. Expected Output
 
 Program 1 changes page content, classes, and effects when its controls are selected. Program 2 fetches the local student JSON file and displays the returned information, or shows an error message if the request fails.
+
+<img width="1788" height="897" alt="image" src="https://github.com/user-attachments/assets/9de0c636-ed10-4fe1-bea2-03b464f26fb8" />
+
+<img width="1782" height="945" alt="image" src="https://github.com/user-attachments/assets/4a5bf228-27fd-45eb-99e9-c8020434e476" />
+
+<img width="1793" height="916" alt="image" src="https://github.com/user-attachments/assets/8cc98c39-95fb-4041-a838-ece27b96f055" />
+
 
 ## 7. Learning Outcome
 
